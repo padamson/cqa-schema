@@ -50,8 +50,13 @@ chapters it touches, all in this edition.
       question with more anchors than the budget) and
       citation_precision_floor (0-1, the share of cited records among the
       question's anchors, by ruling 2026-11-25); ch05-ch07.
-- [ ] Alternative evidence sets, only if a consumer record rests on two
-      sets of records; otherwise dropped, with the reason.
+- [x] Alternative evidence sets, only if a consumer record rests on two
+      sets of records; otherwise dropped, with the reason. Dropped
+      2026-11-28: none of the 48 consumer questions (wine 6, nimbus 25,
+      cuisineiq 17) has a correct answer that rests on either of two
+      record sets. Each ground truth reads one set, and the ones walked
+      both ways (cuisineiq cq-01, cq-12) reach the same records either
+      way. Nothing in the chapters changes.
 - [x] closed-world-negative -> closed_world_negative, the spelling
       LinkML's standard_naming lint expects of a permissible value.
       Breaking for every 0.1 record that uses it, so the preface, when
