@@ -1,0 +1,14 @@
+# expect: conformance/pattern-mismatch value `wine-benchmark`
+id: wine-benchmark
+target_schema: https://w3id.org/wine-linkml/
+target_schema_version: 0.2.0
+target_datasets:
+  - dataset: worked-example
+    version: 0.2.0
+competency_question_answers:
+  - id: cq-01
+    question: Is Bordeaux a red or white wine?
+    ground_truth: Red.
+    answer_kind: [lookup]
+    expected_anchors:
+      - https://w3id.org/wine-linkml/bordeaux-wine

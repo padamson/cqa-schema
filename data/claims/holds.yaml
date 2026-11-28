@@ -5,7 +5,7 @@
 # budget is the least the count bound accepts, the most anchors any
 # question here has (cq-06 and cq-07), so counting cq-07's citations twice
 # would fail it. A benchmark meant for grading would set more.
-id: expected-values-hold
+id: https://example.org/expected-values-hold
 target_schema: https://w3id.org/wine-linkml/
 target_schema_version: 0.2.1
 target_datasets:

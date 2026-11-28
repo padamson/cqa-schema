@@ -125,12 +125,17 @@ classes:
     close_mappings:
       - earl:TestRequirement
     tree_root: true
-    # CALLOUT: minted The same id slot, narrowed to a pattern on the two classes cqa mints identifiers for.
+    # CALLOUT: minted The same id slot, narrowed on the two classes whose records a benchmark file holds. A benchmark's id is an IRI its author mints; a question's is a name that mints beneath it.
     slot_usage:
       id:
+        description: >-
+          The IRI of this benchmark, minted in its author's namespace.
         # CALLOUT: global A benchmark is one thing everywhere, so its id is an identifier.
         identifier: true
-        pattern: '^[a-z0-9]+(-[a-z0-9]+)*$'
+        # CALLOUT: owned An absolute IRI, because a bare name would mint in cqa's namespace: every consumer's benchmark, private ones included, would sit there, and one named `question` would take the IRI of the slot `question`.
+        range: uri
+        # CALLOUT: beneath http or https, with a host and no empty path segment, trailing slash, query or fragment, because each question mints beneath the benchmark after a slash.
+        pattern: '^https?://[^\s/?#]+(/[^\s/?#]+)*$'
     slots:
       - id
       - name

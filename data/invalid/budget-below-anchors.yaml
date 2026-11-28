@@ -1,5 +1,5 @@
 # expect: count-bound/exceeded
-id: broken-benchmark
+id: https://example.org/broken-benchmark
 target_schema: https://w3id.org/wine-linkml/
 target_schema_version: 0.2.1
 target_datasets:

@@ -189,16 +189,22 @@ one, whatever the question, so no question can make a floor unreachable.
 ## One `id` slot, two patterns
 
 All three classes take the same `id` slot. Their identifiers do not have the
-same shape.
+same shape <!-- callout minted -->.
 
-`Benchmark` and `CompetencyQuestionAnswer` hold identifiers cqa mints into
-IRIs — Chapter 5 showed `alpha/cq-01` and `beta/cq-01` resolving apart
-beneath the benchmarks holding them. An identifier with a space or a slash
-in it either breaks that or silently changes what it means, so both classes
-narrow `id` to lower-case words joined by hyphens <!-- callout minted -->.
+A question's `id` is a name that mints an IRI beneath its benchmark's:
+Chapter 5 showed two `cq-01`s resolving apart beneath the benchmarks holding
+them. A name with a space or a slash in it either breaks that or silently
+changes what it means, so `CompetencyQuestionAnswer` narrows `id` to
+lower-case words joined by hyphens.
+
+A benchmark's `id` is the IRI its author mints. `Benchmark` narrows it to an
+`http` or `https` IRI with a host and no empty path segment, trailing slash,
+query, or fragment <!-- callout beneath -->, because each question mints
+beneath the benchmark after a slash: `https://example.org/alpha/benchmark/`
+would give its questions IRIs with a double slash in them.
 
 `DomainRecord` gets no pattern: its identifiers are absolute IRIs from the
-graph being evaluated, which the pattern would reject.
+graph being evaluated, in whatever form that graph mints them.
 
 ## The cardinality sweep
 

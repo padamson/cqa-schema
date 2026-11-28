@@ -35,8 +35,9 @@ mechanism is here, and it turns on the difference between LinkML's
 
 ```admonish note title="Jargon: identifier and key"
 **`identifier: true`** marks a slot whose value is unique *globally* — the
-record is the same thing wherever it appears, and its IRI is minted in the
-schema's namespace.
+record is the same thing wherever it appears. A bare value mints the
+record's IRI in the schema's namespace, and an absolute IRI is the record's
+IRI as written.
 
 **`key: true`** marks a slot whose value is unique *within its container* —
 the record belongs to the thing holding it, and its IRI is minted beneath
@@ -48,12 +49,20 @@ question belongs to its benchmark, so its `id` is a `key`. Both classes use
 the same `id` slot <!-- callout scoped -->, refined on
 `CompetencyQuestionAnswer` through `slot_usage`.
 
+That leaves whose namespace a benchmark's IRI is in. A bare id such as
+`wine-benchmark` mints `https://w3id.org/cqa/wine-benchmark`, so every
+benchmark anyone writes, private ones included, would sit in cqa's namespace
+beside cqa's own terms, and one named `question` would mint the IRI of the
+slot `question`. A benchmark belongs to whoever wrote it, so on `Benchmark`
+its `id` takes `range: uri` <!-- callout owned -->: an absolute IRI in its
+author's namespace, which leaves cqa's namespace holding only cqa's terms.
+
 The result is what CQ-cqa 10 asked for. Two benchmarks each holding a `cq-01`
 produce:
 
 ```turtle
-<https://w3id.org/cqa/alpha/cq-01>
-<https://w3id.org/cqa/beta/cq-01>
+<https://example.org/alpha/benchmark/cq-01>
+<https://example.org/beta/benchmark/cq-01>
 ```
 
 Distinct records, from identical local identifiers, because each mints

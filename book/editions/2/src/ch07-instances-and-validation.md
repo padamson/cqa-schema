@@ -112,8 +112,8 @@ not how few records a correct retrieval touches.
 ## Verification happens in two places, and cannot happen in one
 
 `panschema verify` reports that the benchmark conforms: every required slot
-present, every `answer_kind` a permissible value, every id matching the
-pattern [Chapter 6](ch06-slot-usage-and-facets.md) set, every citation and
+present, every `answer_kind` a permissible value, every id matching its
+class's pattern from [Chapter 6](ch06-slot-usage-and-facets.md), every citation and
 every stated absence drawn from the anchors, every answer kind holding to the
 promise its own definition makes, every ordered answer stating values to
 order, no question holding more anchors than the budget allows, and every

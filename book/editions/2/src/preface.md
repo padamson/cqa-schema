@@ -18,7 +18,8 @@ chapters it touches, all in this edition.
       target_datasets, a list of TargetDataset (dataset, version), in
       ch04-ch07.
 - [ ] Re-freeze wine's benchmark for 0.2.0 into Appendix A once wine is
-      re-encoded (target_datasets, closed_world_negative); drop Appendix
+      re-encoded (target_datasets, closed_world_negative, and an id that
+      is an absolute IRI in wine's namespace); drop Appendix
       A's "encoded for cqa 0.1.1" paragraph; re-pair the frozen benchmark
       in scripts/verify-frozen-benchmarks.sh to the 0.2.0 listing; re-read
       ch07's litmus table and target section against it. If wine's
@@ -55,6 +56,14 @@ chapters it touches, all in this edition.
       LinkML's standard_naming lint expects of a permissible value.
       Breaking for every 0.1 record that uses it, so the preface, when
       written, names it for first-edition readers.
+- [x] A benchmark mints in its author's namespace, not cqa's (ruled
+      2026-11-28): Benchmark.id takes range uri and an http(s) pattern
+      with a host and no empty segment, trailing slash, query or
+      fragment; ch05, ch06. Breaking for every 0.1 benchmark, whose bare
+      id minted under https://w3id.org/cqa/.
+- [ ] The preface tells first-edition readers that a benchmark's id is
+      now an absolute IRI in its author's namespace, and that a 0.1
+      benchmark's records minted under https://w3id.org/cqa/.
 - [x] ch01: re-derive CQ-cqa from the new demand. Ruled 2026-11-27: ch01
       asks CQ-cqa 7 (values the graph confirms; expected values move off
       CQ-cqa 1), 8 (order) and 9 (retrieval bound), each checked against
