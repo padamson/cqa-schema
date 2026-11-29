@@ -2,10 +2,10 @@
 # expect: value-claim/slot-not-carried
 id: https://example.org/broken-benchmark
 target_schema: https://w3id.org/wine-linkml/
-target_schema_version: 0.2.1
+target_schema_version: 0.2.2
 target_datasets:
   - dataset: worked-example
-    version: 0.2.1
+    version: 0.2.2
 competency_question_answers:
   - id: cq-01
     question: Is Bordeaux a good wine?

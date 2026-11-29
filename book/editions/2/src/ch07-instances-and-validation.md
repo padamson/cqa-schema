@@ -165,7 +165,7 @@ tool answers which question:
 the schema against LinkML's metamodel, which is what `linkml-lint` is for.
 
 This repository holds no graph of its own, so to test the value claims it
-pins wine's worked example at `0.2.1` as a dependency, beside a benchmark of
+pins wine's worked example at `0.2.2` as a dependency, beside a benchmark of
 four of wine's questions and the ordered question from Chapter 5, stating
 ten values wine carries. It sets a floor of one half and a budget of four,
 the least the check accepts, since two of its questions have four anchors.

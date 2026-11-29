@@ -18,7 +18,7 @@ ttl = "site/artifacts/cqa.ttl"
 # checks them.
 [schemas.wine]
 source = "github:padamson/ontology-authoring-template"
-version = "0.2.1"
+version = "0.2.2"
 
 [generate.wine]
 datasets = ["worked-example"]
