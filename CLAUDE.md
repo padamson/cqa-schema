@@ -123,11 +123,20 @@ changes, while `panschema publish` and `mdbook-panschema editions` build
 its own book. That is what a Dependabot PR needs tested.
 `.github/dependabot.yml` proposes action bumps once a week, grouped
 into one PR, merged by hand once it is green. CI installs mdbook and
-wasm-pack through `taiki-e/install-action` with no version, so the
-action's pinned SHA is their pin, and a Dependabot PR that moves it
-names the tools that moved in its release notes. A new release can
-change the rendered book: install it locally, rebuild, and compare
-before merging. mdbook-listings is not in the action's manifest and
+wasm-pack through `taiki-e/install-action` (`tool: mdbook@0.5,wasm-pack`,
+holding mdbook on 0.5 for the `mdbook-admonish` fork's
+`feat/mdbook-0.5-compat`), so the action's pinned SHA is their pin.
+Dependabot can truncate a grouped PR's release notes, so read which
+tools moved from the action's manifests, with the two SHAs from the
+PR's diff:
+
+```
+gh api repos/taiki-e/install-action/compare/<old-sha>...<new-sha> --jq '[.files[] | select(.filename == "manifests/mdbook.json" or .filename == "manifests/wasm-pack.json") | .filename]'
+```
+
+An empty list means neither tool moved. A new release can change the
+rendered book: install it locally, rebuild, and compare before merging.
+mdbook-listings is not in the action's manifest and
 keeps an exact `env:` pin in `docs.yml`, which nothing watches. The
 release list is read from the tags, so a release is the version bump on
 `main` plus its tag, pushed together: `git push --atomic origin main
