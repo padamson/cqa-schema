@@ -37,8 +37,6 @@ chapters it touches, all in this edition.
       Landed as expected_values, a list of ExpectedValue (record, slot,
       value), in ch04-ch07, checked by bare verify against wine 0.2.1
       (data/claims/).
-- [ ] An absence narrowed by a slot value, and an empty slot as an
-      answer.
 - [x] An ordering claim over anchors. Landed as ordered_by, naming the
       target slot whose expected values order the answer, ascending, with
       a rule requiring two or more expected values; ch05-ch07. Bare verify
@@ -52,7 +50,7 @@ chapters it touches, all in this edition.
       question's anchors, by ruling 2026-11-25); ch05-ch07.
 - [x] Alternative evidence sets, only if a consumer record rests on two
       sets of records; otherwise dropped, with the reason. Dropped
-      2026-11-28: none of the 48 consumer questions (wine 6, nimbus 25,
+      2026-11-28: none of the 23 consumer questions (wine 6,
       cuisineiq 17) has a correct answer that rests on either of two
       record sets. Each ground truth reads one set, and the ones walked
       both ways (cuisineiq cq-01, cq-12) reach the same records either
