@@ -56,10 +56,14 @@ conventions on top of the tool:
   `../../../schema/cqa.yaml`, tag `cqa-yaml-v<N>`. Each chapter that
   advances the schema bumps the tag so earlier chapters keep pointing
   at the snapshot they froze:
-  `cd "$(mdbook-panschema editions --authoring)" && mdbook-listings freeze ../../../schema/cqa.yaml --tag cqa-yaml-v2 --force`
+  `cd "$(mdbook-panschema editions --authoring)" && mdbook-listings freeze ../../../schema/cqa.yaml --tag cqa-yaml-v2 --force --update-refs`
   Each edition has its own `listings.toml`, so tags cannot collide
   across editions. This replaces the `cd book` form of the freeze and
-  build commands in the installed authoring skill.
+  build commands in the installed authoring skill. Without
+  `--update-refs`, a re-freeze that would move a chapter's
+  `{{#include}}` or `{{#diff}}` line range lists those ranges and writes
+  nothing. With it, the ranges are rewritten, and one whose first or
+  last line changed is flagged `check the range`: read that chapter.
 - **Callouts on files we author here** (e.g. `schema/cqa.yaml`)
   go *inline* as `# CALLOUT:` markers — never sidecar TOML, which is
   reserved for generated/third-party/no-comment-syntax listings.
@@ -84,7 +88,7 @@ will rebuild from the *old* frozen bytes, so callout/listing changes
 won't appear until you re-freeze. The loop:
 
 1. Edit `schema/cqa.yaml` (markers and all).
-2. `cd "$(mdbook-panschema editions --authoring)" && mdbook-listings freeze ../../../schema/cqa.yaml --tag <tag> --force`
+2. `cd "$(mdbook-panschema editions --authoring)" && mdbook-listings freeze ../../../schema/cqa.yaml --tag <tag> --force --update-refs`
    (writing `src/listings/<tag>.yaml` — itself watched — triggers the rebuild).
 3. Hard-refresh the browser (Cmd+Shift+R) to bust cached CSS/JS/HTML.
 
