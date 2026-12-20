@@ -17,7 +17,8 @@
 #
 # data/claims/ holds value claims against wine's graph, which
 # panschema.toml pins and panschema.lock locks. Per-file `verify --schema
-# --data` leaves every value claim unchecked, because checking one needs
+# --data` checks only that a claim's record is among its question's
+# anchors, and leaves the rest of the claim unchecked, because that needs
 # the graph it names. Bare `verify` reads the files [check.cqa] lists,
 # which must hold every claim they state, and `verify --entry cqa` reads
 # each file in data/claims/invalid/ as the cqa entry's data.

@@ -1,0 +1,14 @@
+# expect: conformance/below-minimum `retrieval_budget`
+id: https://example.org/broken-benchmark
+target_schema: https://w3id.org/wine-linkml/
+target_schema_version: 0.2.2
+target_datasets:
+  - dataset: worked-example
+    version: 0.2.2
+retrieval_budget: 0
+competency_question_answers:
+  - id: cq-01
+    question: Which pairing is the most confident?
+    ground_truth: Cabernet Sauvignon with grilled meat.
+    answer_kind: [lookup]
+    expected_anchors: [pr-cabsauv-grilledmeat]
