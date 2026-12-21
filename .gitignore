@@ -13,7 +13,7 @@ book/editions/*/mdbook-admonish.css
 book/editions/*/schema-link.css
 book/editions/*/schema-link.js
 
-# Throwaway pre-template build kept as a reference target (see CLAUDE.md).
+# Throwaway pre-template build kept as a reference target (see AGENTS.md).
 spike/
 
 # Agent skills, fetched by `npx skills add` and pinned in skills-lock.json

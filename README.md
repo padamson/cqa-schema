@@ -17,7 +17,7 @@ The build is in progress. See [the book](book/editions/) for how far it has got.
 ## Authoring the ontology
 
 Work one N&M step at a time with the **`ontology-authoring-advance-step`**
-skill (*"do Step 1"*; install it per `CLAUDE.md` "Agent skills"): write `introduction.md`, then `ch01`…
+skill (*"do Step 1"*; install it per `AGENTS.md` "Agent skills"): write `introduction.md`, then `ch01`…
 `ch07` in the authoring edition's `src/`, so the rendered Chapter N is N&M Step N. Each step advances
 `schema/cqa.yaml` only as its worked example demands and freezes a
 listing snapshot the chapter embeds. Grounding is by URI — reference reuse

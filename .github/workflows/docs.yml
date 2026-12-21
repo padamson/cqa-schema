@@ -73,7 +73,7 @@ jobs:
 
       - name: Install mdbook and wasm-pack (install-action)
         # The action resolves each tool from a manifest fixed at its pinned
-        # SHA, so the SHA is the tool pin and Dependabot moves it (CLAUDE.md
+        # SHA, so the SHA is the tool pin and Dependabot moves it (AGENTS.md
         # says how to see which tools moved). mdbook is held on 0.5 because
         # the mdbook-admonish fork tracks feat/mdbook-0.5-compat, so 0.6
         # takes a deliberate edit here. `fallback: none` fails the step on a
