@@ -92,17 +92,17 @@ be checked against them: does some real question demand it?
 
 | CQ-cqa | What in CQ-wine demands it |
 |---|---|
-| 1 | All seven. Nothing is a benchmark without a question and an answer. |
+| 1 | All of them. Nothing is a benchmark without a question and an answer. |
 | 2 | CQ-wine 2 reaches one record; CQ-wine 5 needs three at once. |
 | 3 | CQ-wine 3, "does Cabernet Sauvignon go well with seafood?" The correct answer is that nothing on record says so. |
 | 4 | CQ-wine 4 and 7 answer on someone's authority, with a confidence. An answer that drops the source is worse, not shorter. |
 | 5 | The seven do not answer alike: one is a lookup, one a negative, one a comparison across vintages, one a pattern across three rationales. |
 | 6 | Every anchor above is a record in wine's graph, named by an IRI this schema does not own. |
 | 7 | CQ-wine 2's answer is one value, red, on one wine. CQ-wine 6 sets one vintage's body against another's, and CQ-wine 7 reports two verdicts. Each is a value a record carries, which a prose answer can state and nothing can check against the graph. |
-| 8 | No CQ-wine asks for one. See below. |
+| 8 | CQ-wine 8, "in what order should I consider wines for grilled meat?" Four recommendations answer it, ranked, two of them tied for second. See below. |
 | 9 | Every question with a positive answer. A system that retrieves all of wine's graph reaches every anchor, and one that cites everything it retrieved cites every record a question needs cited. |
 
-Every row but one has a real demand behind it.
+Every row has a real demand behind it.
 
 ```admonish warning title="This check is by eye, not by machine"
 We read wine's prose answers and decided that each one needs what its row
@@ -116,12 +116,16 @@ table is an argument, not a test.
 
 Running the check turned up three other things.
 
-**CQ-cqa 8 has no CQ-wine behind it.** None of wine's seven questions asks
+**CQ-cqa 8 came before its CQ-wine.** None of wine's seven questions asks
 for an answer in order. An answer can still reach every right record and
 give them in the wrong order, as when a procedure's steps are listed out of
 sequence, and a benchmark that cannot say so leaves the order in prose. So
-the question stays on the list, and Step 5 shows it on a question we ask of
-wine rather than one of wine's own.
+we kept the question and asked whether wine had one. Wine declined a
+tasting's order of finish as outside its scope (its Chapter 1 excludes
+ratings) and took CQ-wine 8 inside it, which extends CQ-wine 4 from the
+best wine for grilled meat to a ranked list. Wine's
+[Chapter 8](https://padamson.github.io/ontology-authoring-template/ch08-refinements.html#ranking-pairings-for-a-dish)
+adds the `rank` that answers it.
 
 **CQ-wine 1 gets no row.** "Which wine characteristics should I consider when
 choosing a wine?" is answered by wine's *schema* (the slots a `Wine`

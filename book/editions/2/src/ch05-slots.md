@@ -347,30 +347,33 @@ without a slot for it the order is written only in `ground_truth`, where
 nothing reads it.
 
 The order is already in the graph. Each record carries the value it is ordered
-by, such as a step's position, and the answer lists the records by it. So a
-question names the slot that orders its answer, and states the values at that
-slot as expected values like any other. `ordered_by` <!-- callout ordered -->
+by, such as a step's position or a recommendation's rank, and the answer lists
+the records by it. So a question names the slot that orders its answer, and
+states the values at that slot as expected values like any other.
+`ordered_by` <!-- callout ordered -->
 names the slot the way `slot` does, by the name the target schema gives it. A
 correct answer gives the records the question's expected values name at that
 slot in ascending order of their values, compared as the slot's range compares
 them.
 
-Wine asks for no order, so the example orders wine's three pairing
-recommendations by confidence. It is a question this repository's tests ask
-of wine, not one of wine's own:
+CQ-wine 8 asks in what order to consider wines for grilled meat. Wine has
+four pairing recommendations for grilled meat, and each carries a `rank`:
 
 ```yaml
 expected_values:
+  - record: pr-merlot-grilledmeat
+    slot: rank
+    value: '3'
   - record: pr-cabsauv-grilledmeat
-    slot: confidence
-    value: '0.9'
-  - record: pr-beaujolais-chicken
-    slot: confidence
-    value: '0.7'
-  - record: pr-chardonnay-seafood
-    slot: confidence
-    value: '0.85'
-ordered_by: confidence
+    slot: rank
+    value: '1'
+  - record: pr-napazin-grilledmeat
+    slot: rank
+    value: '2'
+  - record: pr-bordeaux-grilledmeat
+    slot: rank
+    value: '2'
+ordered_by: rank
 ```
 
 The entries are not in order, and need not be. The values decide the
@@ -397,10 +400,10 @@ the first record, and a descending order waits for a question that needs
 it.
 
 Records with equal values tie, and a correct answer may give tied records
-in any order. Two steps of a procedure that can be done in either order
-share a position, and an answer that lists them either way is right, and so
-is an answer that breaks the tie by something the question does not ask
-about, such as the order the records were entered in.
+in any order. Bordeaux and the 2018 Napa Zinfandel share rank 2, so an
+answer that lists them either way is right, and so is an answer that breaks
+the tie by something the question does not ask about, such as the order the
+records were entered in.
 
 Reading the order off the values has two limits. A record the answer lists
 with no value stated at `ordered_by` has no place in the order, which does

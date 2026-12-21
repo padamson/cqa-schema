@@ -165,11 +165,11 @@ tool answers which question:
 the schema against LinkML's metamodel, which is what `linkml-lint` is for.
 
 This repository holds no graph of its own, so to test the value claims it
-pins wine's worked example at `0.2.2` as a dependency, beside a benchmark of
-four of wine's questions and the ordered question from Chapter 5, stating
-ten values wine carries. It sets a floor of one half and a budget of four,
-the least the check accepts, since two of its questions have four anchors.
-A benchmark meant for grading would set more. Bare `verify` reports all ten
+pins wine's worked example at `0.3.0` as a dependency, beside a benchmark of
+five of wine's questions, the ordered one from Chapter 5 among them, stating
+eleven values wine carries. It sets a floor of one half and a budget of
+nine, the least the check accepts, since CQ-wine 8 has nine anchors. A
+benchmark meant for grading would set more. Bare `verify` reports all eleven
 values holding and finds no question over the budget. Each benchmark meant
 to fail (a contradicted verdict, a slot the record's class does not carry, a
 slot the record leaves unset, a record outside the anchors, a wrong number,

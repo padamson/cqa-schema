@@ -1,6 +1,6 @@
 [[schema]]
 name = "wine"
-version = "0.2.2"
+version = "0.3.0"
 source = "github:padamson/ontology-authoring-template"
-checksum = "sha256:da4f74bcf63798711a12656936e7e684a757fb61ad3f3f6084dd05f1b0e03fc1"
-package_checksum = "sha256:adaf3c9a2ecb3b79f891778f914d9ebe7139e2c5c6664a7dcd48d8b387f46285"
+checksum = "sha256:e077b888e1a7c7773c7fbe3b8a8d95e26ac1e9aafcf5f41aa6d183953e57a833"
+package_checksum = "sha256:66d86a029670f6b6ca65952e312951ed3b6236c6c682658ebaebb15621fc20d6"

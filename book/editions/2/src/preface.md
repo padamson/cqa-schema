@@ -18,8 +18,9 @@ chapters it touches, all in this edition.
       target_datasets, a list of TargetDataset (dataset, version), in
       ch04-ch07.
 - [ ] Re-freeze wine's benchmark for 0.2.0 into Appendix A once wine is
-      re-encoded (target_datasets, closed_world_negative, and an id that
-      is an absolute IRI in wine's namespace); drop Appendix
+      re-encoded (target_datasets, closed_world_negative, an id that
+      is an absolute IRI in wine's namespace, and cq-08, ordered by
+      rank); drop Appendix
       A's "encoded for cqa 0.1.1" paragraph; re-pair the frozen benchmark
       in scripts/verify-frozen-benchmarks.sh to the 0.2.0 listing; re-read
       ch07's litmus table and target section against it. If wine's
@@ -75,12 +76,11 @@ chapters it touches, all in this edition.
       CQ-wine label, and Appendix A stays on wine (ruled 2026-11-15).
 - [ ] The preface tells first-edition readers that CQ-cqa 7 and 8 are now
       10 and 11, and that 7 to 9 are new.
-- [ ] CQ-cqa 8's demand: ch01 says no CQ-wine asks for an order, and ch05
-      shows ordered_by on a question we ask of wine. If wine takes an
-      ordered CQ-wine (the order of finish at the 1976 Paris tasting;
-      cqa-adoption#14i, in ontology-authoring-template), ch01's row cites
-      it, ch01's "no CQ-wine behind it" paragraph goes, and ch05's example
-      moves onto it, ties included. If wine declines, nothing changes.
+- [x] CQ-cqa 8's demand. Wine declined the 1976 Paris tasting (outside
+      its scope) and took CQ-wine 8, the order to consider wines for
+      grilled meat, on a new rank slot (wine 0.3.0). ch01's row cites it,
+      and ch05's example and data/claims/holds.yaml order its four
+      recommendations by rank, the tie at 2 included; wine pinned at 0.3.0.
 Out of scope for v0.2.0, by ruling: quantities with tolerance and unit,
 an answer kind for closures, marking a record partial.
 
