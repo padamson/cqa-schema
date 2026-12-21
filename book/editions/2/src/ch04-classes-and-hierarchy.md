@@ -45,8 +45,7 @@ is under "The target, and the datasets in it" below.
 **`ExpectedValue`** {{#callout claim}} is one value a correct answer
 states: a record of the target graph, one of its slots, and the value the
 record carries there. It is derived under "The answer, in a form a tool can
-check" below, and the schema's `description` grows to name those values
-beside the prose answer.
+check" below.
 
 ## Why the benchmark is a class
 

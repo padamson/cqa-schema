@@ -4,13 +4,13 @@ version = 1
 tag = "cqa-yaml-v1"
 source = "../../../schema/cqa.yaml"
 frozen = "src/listings/cqa-yaml-v1.yaml"
-sha256 = "fa7936430f0bdc1efb5cf443e3f730deb35f37a9ddfc0be7ff3d639b86609698"
+sha256 = "de40d794db8f5efe5b7a91ee6182c3f771ad6b5f7cca0fdb370484978e288847"
 
 [[listing]]
 tag = "cqa-yaml-v2"
 source = "../../../schema/cqa.yaml"
 frozen = "src/listings/cqa-yaml-v2.yaml"
-sha256 = "8a9b8bca4d3c795046fa63134a09a6536d1850a020ffd8915befc6257b9f8ffa"
+sha256 = "b77222591cd9e023bc578ef0bf42b08f2b996c610d5b063fab2558d61b20a441"
 
 [[listing]]
 tag = "wine-benchmark-v1"
@@ -23,46 +23,40 @@ allow-long-lines = true
 tag = "cqa-yaml-v3"
 source = "../../../schema/cqa.yaml"
 frozen = "src/listings/cqa-yaml-v3.yaml"
-sha256 = "82c2f51ba56ef9e88fc5bd68578ef9db635ce242eacdaace707f57458bce4b29"
+sha256 = "45f4c4a858aec7ab197f5db01d9809ede24a9f79343356b8fbb08bbe4a82252b"
 
 [[listing]]
 tag = "cqa-yaml-v4"
 source = "../../../schema/cqa.yaml"
 frozen = "src/listings/cqa-yaml-v4.yaml"
-sha256 = "bf13d15f87a100b9d3f3801efe403f70296f0750ffcff4dc15d79de6df6b8987"
+sha256 = "24363b513e189c8b967f4dcabd4afde15361ede229e51ad223d8fe1fe4ece477"
 
 [[listing]]
 tag = "cqa-yaml-v5"
 source = "../../../schema/cqa.yaml"
 frozen = "src/listings/cqa-yaml-v5.yaml"
-sha256 = "ccd685d1977349ae8b5f699bb4507ce4d195ae4319eed274b5271918b3c05ab0"
+sha256 = "f17f7fbc1fe7c75def8bb111f624c77860824de27e3bd0bd21de2a9abf3601ac"
 
 [[listing]]
 tag = "cqa-yaml-v6"
 source = "../../../schema/cqa.yaml"
 frozen = "src/listings/cqa-yaml-v6.yaml"
-sha256 = "2ebabd1eb5e1d242269c6234c7f0adfe75820f4c423fb77012681b622bcf5f33"
+sha256 = "112dd72c5aa1d83de1679c1184fe4bae8f3d5772d0bd62a71191b96dc50f3092"
 
 [[listing]]
 tag = "cqa-yaml-v7"
 source = "../../../schema/cqa.yaml"
 frozen = "src/listings/cqa-yaml-v7.yaml"
-sha256 = "991cf1c2c443146c13c90d0fb6d8cb4628c387433b83c82eb2d53c4280f2be5f"
+sha256 = "965f5dc6edef8bb5fb2d59620cd072acb42fd1d4d39d8624523f0d1736778246"
 
 [[listing]]
 tag = "cqa-yaml-v8"
 source = "../../../schema/cqa.yaml"
 frozen = "src/listings/cqa-yaml-v8.yaml"
-sha256 = "ba6dffca094de99bc52b3dddc9b18a018cd4db26de6257612a947f7130b9bedc"
+sha256 = "fb5fef96c87a38f07f2bced0acf07845dfb212b04ff41b832c6dde854c8d716e"
 
 [[listing]]
 tag = "cqa-yaml-v9"
 source = "../../../schema/cqa.yaml"
 frozen = "src/listings/cqa-yaml-v9.yaml"
-sha256 = "68e359aa6790760aff9ed6390b57f616505a4e591a394b04d8aaaa2458c9b01e"
-
-[[listing]]
-tag = "cqa-yaml-v10"
-source = "../../../schema/cqa.yaml"
-frozen = "src/listings/cqa-yaml-v10.yaml"
 sha256 = "8a75d9515d25fd83d8bcb613c7ab24a2d42038ac65aaeed7dddcb906e40f7c0f"

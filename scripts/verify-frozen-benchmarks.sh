@@ -15,7 +15,7 @@ cd "$(git rev-parse --show-toplevel)"
 # frozen benchmark listing | schema it conforms to
 PAIRS=(
   "book/editions/1/src/listings/wine-benchmark-v1.yaml|book/editions/1/src/listings/cqa-yaml-v10.yaml"
-  "book/editions/2/src/listings/wine-benchmark-v1.yaml|book/editions/2/src/listings/cqa-yaml-v10.yaml"
+  "book/editions/2/src/listings/wine-benchmark-v1.yaml|book/editions/2/src/listings/cqa-yaml-v9.yaml"
 )
 
 schema_for() {

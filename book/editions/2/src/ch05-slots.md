@@ -44,10 +44,15 @@ the record belongs to the thing holding it, and its IRI is minted beneath
 the container's own IRI.
 ```
 
-A benchmark is one thing everywhere, so its `id` is an `identifier`. A
-question belongs to its benchmark, so its `id` is a `key`. Both classes use
-the same `id` slot {{#callout scoped}}, refined on
-`CompetencyQuestionAnswer` through `slot_usage`.
+A benchmark is one thing everywhere, so its `id` is an `identifier`
+{{#callout global}}. A question belongs to its benchmark, so its `id` is a
+`key` {{#callout scoped}}. Both classes share the same `id` slot, and the
+shared slot itself declares neither flag {{#callout neither}}: LinkML's
+`slot_usage` refines a slot rather than replacing it, so putting `identifier`
+on `id` and `key` on `CompetencyQuestionAnswer` would leave the question's
+`id` carrying both flags, which LinkML forbids. Declaring one flag per class
+keeps `Benchmark` and `DomainRecord` as `identifier` and
+`CompetencyQuestionAnswer` as `key`.
 
 That leaves whose namespace a benchmark's IRI is in. A bare id such as
 `wine-benchmark` mints `https://w3id.org/cqa/wine-benchmark`, so every

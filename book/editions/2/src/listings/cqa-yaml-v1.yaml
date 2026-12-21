@@ -4,12 +4,12 @@ name: cqa
 description: |-
   A vocabulary for competency question benchmarks over a knowledge
   graph. One record pairs a question with the specification of its
-  correct answer: the answer in prose, the kind of answering the
-  question demands, and the records a correct answer must retrieve
-  and cite. The graph being evaluated is external — its records are
-  referenced by IRI rather than held here.
+  correct answer: the answer in prose and the values it states, the
+  kind of answering the question demands, and the records a correct
+  answer must retrieve and cite. The graph being evaluated is
+  external — its records are referenced by IRI rather than held here.
 license: https://creativecommons.org/licenses/by/4.0/
-version: 0.1.0-dev
+version: 0.2.0-dev
 
 prefixes:
   linkml: https://w3id.org/linkml/
