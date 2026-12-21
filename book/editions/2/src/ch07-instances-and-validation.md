@@ -27,14 +27,14 @@ repository builds by the same method this book follows, and cqa's demand
 driver since Step 1. That repository is the template this one was created
 from, and wine was built there before cqa existed, for its own purposes. Its
 benchmark is authored there too, beside the catalog its anchors resolve into,
-and frozen here as [Appendix A](appendix-a-worked-example.md) at
-[commit `20cac5f`](https://github.com/padamson/ontology-authoring-template/commit/20cac5fc7996f05be24ab84e96d463b655452216).
+and frozen here as [Appendix A](appendix-a-worked-example.md) against
+wine `0.3.0`.
 
 ## What the encoding found
 
-<!-- LISTING cqa-yaml-v6: diff from cqa-yaml-v5, context 16, caption "Step 7: what encoding demanded". Placeholder until the forward freeze. -->
+{{#diff cqa-yaml-v5 cqa-yaml-v6 context=16 caption="Step 7: what encoding demanded"}}
 
-Six of wine's seven questions are encoded here. Five went in without
+Seven of wine's eight questions are encoded here. Six went in without
 touching the schema; CQ-wine 3 did not.
 
 In [Chapter 1](ch01-domain-and-scope.md) we argued that a correct answer of
@@ -53,7 +53,7 @@ A benchmark that cannot state its own claim cannot have it checked
 generically. Every adopter with a negative question would write that check
 again, in their own terms, against their own graph.
 
-So the negative gained a way to say what it claims <!-- callout absence -->.
+So the negative gained a way to say what it claims {{#callout absence}}.
 `unconnected_anchors` names the anchors no single record joins, and
 `connecting_class` optionally narrows the claim to one kind of joining
 record: "no `PairingRecommendation` joins these" instead of "no record of
@@ -67,8 +67,8 @@ absence must be drawn from the anchors. The subslot makes that structural.
 Stating the absence is not enough on its own, because a benchmark can
 declare a negative and then omit it, which is the state this section started
 in. So a question whose `answer_kind` includes `closed_world_negative` must
-carry `unconnected_anchors`, enforced by a rule <!-- callout rule -->. That is
-the rung Chapter 6 named and had no use for at the time.
+carry `unconnected_anchors`, enforced by a rule {{#callout rule}}. That is
+the same rung Chapter 6 used for `ordered_by`.
 
 ```admonish warning title="A slot that arrived at Step 7"
 `unconnected_anchors` was added at Step 7. It should have been added
@@ -182,25 +182,24 @@ on).
 
 Chapter 1 stated its cross-check plainly as a by-eye reading of wine's
 prose, and promised this step would make the same claims testable. Run
-against the frozen benchmark, every question that benchmark was written
-for is answered by a slot carrying a value. It predates the slots for
-CQ-cqa 7 to 9, so their rows are empty:
+against the frozen benchmark, every question except the optional retrieval
+bound is answered by a slot carrying a value:
 
 | | answered by | in the encoded benchmark |
 |---|---|---|
-| CQ-cqa 1 | `question`, `ground_truth` | all six carry both |
-| CQ-cqa 2 | `expected_anchors` | all six carry them, one to six records each |
+| CQ-cqa 1 | `question`, `ground_truth` | all seven carry both |
+| CQ-cqa 2 | `expected_anchors` | all seven carry them, one to nine records each |
 | CQ-cqa 3 | `unconnected_anchors`, `connecting_class` | `cq-03`, the one negative |
-| CQ-cqa 4 | `expected_citations` | three of the six: `cq-04`, `cq-05`, `cq-07` |
+| CQ-cqa 4 | `expected_citations` | four of the seven: `cq-04`, `cq-05`, `cq-07`, `cq-08` |
 | CQ-cqa 5 | `answer_kind` | all five kinds used |
 | CQ-cqa 6 | `target_datasets` | one, `worked-example` |
-| CQ-cqa 7 | `expected_values` | none; the benchmark predates the slot |
-| CQ-cqa 8 | `ordered_by` | none; the benchmark predates the slot |
-| CQ-cqa 9 | `retrieval_budget`, `citation_precision_floor` | none; the benchmark predates the slots |
-| CQ-cqa 10 | benchmark `id`, question `id` | `wine-benchmark`, six questions |
-| CQ-cqa 11 | `target_schema`, `target_schema_version`, and each target dataset's `dataset` and `version` | all present |
+| CQ-cqa 7 | `expected_values` | five of the seven (eleven values across `cq-02`, `cq-04`, `cq-06`, `cq-07`, and `cq-08`) |
+| CQ-cqa 8 | `ordered_by` | `cq-08`, ordered by `rank` |
+| CQ-cqa 9 | `retrieval_budget`, `citation_precision_floor` | optional and unset in wine; exercised by this repository's fixture benchmark |
+| CQ-cqa 10 | benchmark `id`, question `id` | `https://w3id.org/wine-linkml/benchmark`, seven questions |
+| CQ-cqa 11 | `target_schema`, `target_schema_version`, and each target dataset's `dataset` and `version` | all present (wine `0.3.0`) |
 
-**All five answer kinds are exercised by six questions**, which is the
+**All five answer kinds are exercised by seven questions**, which is the
 closest thing to evidence that the enum is neither too coarse nor padded.
 `cq-07` carries two of them, which is why Chapter 5 made `answer_kind`
 multivalued.
@@ -257,7 +256,7 @@ which meant wiring the checks in that repository against that graph, found
 five places where the contract was underspecified, and the schema changed
 before its first release.
 
-<!-- LISTING cqa-yaml-v7: diff from cqa-yaml-v6, context 22, caption "What adoption demanded". Placeholder until the forward freeze. -->
+{{#diff cqa-yaml-v6 cqa-yaml-v7 context=22 caption="What adoption demanded"}}
 
 **The absence claim moved onto the slot.** Wine's manifest had been telling
 the toolchain which slot carried absence claims and which slot narrowed them.
@@ -272,7 +271,7 @@ required, and `expected_citations` specializes it. Under LinkML, a
 specialization inherits its parent's `required`, so the citation slot was
 optional only by accident of how the toolchain resolved it, and a
 closed-world negative cites nothing. Declaring the requirement on
-`CompetencyQuestionAnswer` instead <!-- callout obliged --> removes the inherited
+`CompetencyQuestionAnswer` instead {{#callout obliged}} removes the inherited
 value rather than cancelling it, so a slot added to that family later is
 optional by default.
 It is also the truer statement: a competency question answer must name
@@ -288,12 +287,12 @@ description, not a check. Whether the tooling resolves anchors against the
 dataset a benchmark names, rather than against every dataset the target
 publishes, is a separate question and still open.
 
-<!-- LISTING cqa-yaml-v8: diff from cqa-yaml-v7, context 3, caption "Anchors expand against the target". Placeholder until the forward freeze. -->
+{{#diff cqa-yaml-v7 cqa-yaml-v8 context=3 caption="Anchors expand against the target"}}
 
 **Anchors are written short.** Wine's benchmark spelled out the full IRI of
 every record it named, and all twenty-eight share the namespace that
 `target_schema` already declares. The three slots that hold anchors now say
-that a bare value expands against it <!-- callout base -->, so `bordeaux-wine` in
+that a bare value expands against it {{#callout base}}, so `bordeaux-wine` in
 a benchmark targeting wine's schema names the same record the full IRI did,
 and an absolute IRI is still read as written. The base sits on the benchmark
 and the anchors on the questions beneath it, so expansion takes the base from
@@ -303,14 +302,14 @@ schema's namespace, which holds for wine and need not hold for a graph
 published elsewhere; a benchmark against such a graph writes its anchors in
 full.
 
-<!-- LISTING cqa-yaml-v9: diff from cqa-yaml-v8, context 3, caption "Version slots that are checked". Placeholder until the forward freeze. -->
+{{#diff cqa-yaml-v8 cqa-yaml-v9 context=3 caption="Version slots that are checked"}}
 
 **The version slots are checked.** Chapter 5 gave `Benchmark` two version
 slots, and until now they recorded a fact nothing read. A benchmark written
 against one release of its target read green when checked against any later
 one, so nothing distinguished a benchmark checked against the release it was
 written for from one checked against whatever was installed. Each version
-slot now says which sibling's version it records <!-- callout pin -->:
+slot now says which sibling's version it records {{#callout pin}}:
 `target_schema_version` is the version of the package `target_schema` names,
 and a target dataset's `version` is the version of the one its `dataset`
 names. Where both
@@ -364,17 +363,18 @@ not change the release; it changed a record inside one. A benchmark can be
 conformant, resolve every anchor, and still be wrong about what the graph
 says.
 
-Unless the question states the value. The benchmark this repository checks
-against wine has a `cq-07` that states both verdicts, and checked against a
-copy of wine with the same one-line edit, the report ends:
+Unless the question states the value. The fixture benchmark this repository
+checks against wine (like wine's benchmark in Appendix A) gives `cq-07`
+both verdicts, and checked against a copy of wine with the same one-line
+edit, the report ends:
 
 ```console
 $ panschema verify --strict
 warning: data/claims/holds.yaml: value claim `cq-07.expected_values[0]`: claims https://w3id.org/wine-linkml/va-napa-zin-2018 carries `good` at `verdict`, but in `wine` it carries `average`
-note: schema `cqa`: 28 of 28 cross-graph reference(s) into `wine` namespace(s) resolve
+note: schema `cqa`: 39 of 39 cross-graph reference(s) into `wine` namespace(s) resolve
 note: schema `cqa`: 0 of 0 stated absence claim(s) hold against `wine`
 note: schema `cqa`: 2 of 2 version pin(s) agree with `wine`
-note: schema `cqa`: 9 of 10 value claim(s) hold against `wine`
+note: schema `cqa`: 10 of 11 value claim(s) hold against `wine`
 Error: 1 value claim(s) do not hold; failing because --strict is set
 ```
 
@@ -391,9 +391,7 @@ and tests nothing. A failed claim is settled from the source the answer
 rests on, never from the graph, for the same reason a ground truth is never
 read off the graph it is checked against.
 
-A question that states no value is still blind to the edit, and so is
-wine's benchmark as frozen in Appendix A, which was written before cqa had
-the slot.
+A question that states no value is still blind to the edit.
 
 Wine's catalog carrying no identifier also fixes where its records' IRIs
 are minted. Wine's benchmark anchors twelve judgment-side records. Scoping
@@ -420,13 +418,14 @@ $ gen-python cqa.yaml
 ValueError:  slot: CompetencyQuestionAnswer_id - A slot cannot be both a key and identifier at the same time
 ```
 
-For `0.1.1` we took the flag off the shared slot <!-- callout neither --> and
-declared one on each class: `identifier` on `Benchmark` <!-- callout global -->
+For `0.1.1` we took the flag off the shared slot {{#callout neither}} and
+declared one on each class: `identifier` on `Benchmark` {{#callout global}}
 and `DomainRecord`, and `key` alone on `CompetencyQuestionAnswer`. The
-version line in the diff moves from `0.1.0-dev`, because the listing before
-it was frozen ahead of the `0.1.0` release.
+version line in the diff moves from `0.1.0-dev` to `0.2.0-dev`, because the
+listing before it was frozen ahead of the `0.1.0` release and this edition's
+final listing is frozen ahead of `0.2.0`.
 
-<!-- LISTING cqa-yaml-v10: diff from cqa-yaml-v9, context 3, caption "One flag per class". Placeholder until the forward freeze. -->
+{{#diff cqa-yaml-v9 cqa-yaml-v10 context=3 caption="One flag per class"}}
 
 No record IRI changes. Turtle generated from wine's benchmark when `0.1.0`
 shipped and Turtle generated from it under `0.1.1` both name the benchmark

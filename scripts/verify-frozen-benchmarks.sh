@@ -13,11 +13,9 @@ set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 
 # frozen benchmark listing | schema it conforms to
-# Edition 2 still embeds wine's 0.1 benchmark until wine is re-encoded
-# for 0.2, so it is held to the frozen v0.1.1 schema.
 PAIRS=(
   "book/editions/1/src/listings/wine-benchmark-v1.yaml|book/editions/1/src/listings/cqa-yaml-v10.yaml"
-  "book/editions/2/src/listings/wine-benchmark-v1.yaml|book/editions/1/src/listings/cqa-yaml-v10.yaml"
+  "book/editions/2/src/listings/wine-benchmark-v1.yaml|book/editions/2/src/listings/cqa-yaml-v10.yaml"
 )
 
 schema_for() {

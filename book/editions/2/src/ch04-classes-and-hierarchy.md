@@ -23,9 +23,9 @@ own, and they become slots in Step 5.
 
 ## The five classes
 
-<!-- LISTING cqa-yaml-v3: diff from cqa-yaml-v2, context 4, caption "Step 4: the classes". Placeholder until the forward freeze. -->
+{{#diff cqa-yaml-v2 cqa-yaml-v3 context=4 caption="Step 4: the classes"}}
 
-**`CompetencyQuestionAnswer`** <!-- callout item --> is the central class, and its
+**`CompetencyQuestionAnswer`** {{#callout item}} is the central class, and its
 name is a decision rather than a description. It names the data you evaluate
 *against*, so a scored attempt at answering stays a separate thing that an
 evaluation run produces. A name like `CompetencyQuestionEval` would have
@@ -33,20 +33,21 @@ claimed the opposite, and [Chapter 1](ch01-domain-and-scope.md) put the
 scored attempt out of scope precisely so one benchmark can outlive many
 attempts at it.
 
-**`Benchmark`** <!-- callout set --> is the set of them, and it exists as a class
+**`Benchmark`** {{#callout set}} is the set of them, and it exists as a class
 because CQ-cqa 10 asked for one.
 
-**`DomainRecord`** <!-- callout placeholder --> stands for a record in the graph
+**`DomainRecord`** {{#callout placeholder}} stands for a record in the graph
 being evaluated. Nothing here ever instantiates it.
 
-**`TargetDataset`** <!-- callout dataset --> is one of the instance graphs a
+**`TargetDataset`** {{#callout dataset}} is one of the instance graphs a
 benchmark is asked against. Why it is a class, and why it has no identifier,
 is under "The target, and the datasets in it" below.
 
-**`ExpectedValue`** <!-- callout claim --> is one value a correct answer
+**`ExpectedValue`** {{#callout claim}} is one value a correct answer
 states: a record of the target graph, one of its slots, and the value the
 record carries there. It is derived under "The answer, in a form a tool can
-check" below.
+check" below, and the schema's `description` grows to name those values
+beside the prose answer.
 
 ## Why the benchmark is a class
 

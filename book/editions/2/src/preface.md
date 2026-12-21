@@ -3,96 +3,54 @@
 The second edition covers `cqa` from `v0.2.0`, which is not yet released.
 The first edition covers `v0.1.0` and `v0.1.1`.
 
-<!--
-CHARTER
-What changed from the first edition, in a page: which decisions the
-chapters now derive differently, and why a reader of the first edition
-would otherwise build a model the schema no longer has. Written last,
-once the v0.2.0 constructs below have landed in the chapters.
+This edition starts a new log because `v0.2.0` reverses three decisions that
+Chapters 4 through 7 of the first edition built on. Leaving those chapters
+as they stood and appending a migration section would walk a new reader
+through a model the schema no longer has.
 
-CARRIED-IN DEFERRALS (v0.2.0 scope, ruled 2026-11-15)
-Each item lands as its own change: schema, re-frozen listing, and the
-chapters it touches, all in this edition.
-- [x] A benchmark over more than one target dataset
-      (target_dataset / target_dataset_version; ch04, ch05). Landed as
-      target_datasets, a list of TargetDataset (dataset, version), in
-      ch04-ch07.
-- [ ] Re-freeze wine's benchmark for 0.2.0 into Appendix A once wine is
-      re-encoded (target_datasets, closed_world_negative, an id that
-      is an absolute IRI in wine's namespace, and cq-08, ordered by
-      rank); drop Appendix
-      A's "encoded for cqa 0.1.1" paragraph; re-pair the frozen benchmark
-      in scripts/verify-frozen-benchmarks.sh to the 0.2.0 listing; re-read
-      ch07's litmus table and target section against it. If wine's
-      re-encoded cq-07 states its verdicts, rewrite ch07's "What the checks
-      cannot see" reproduction against wine's benchmark instead of
-      data/claims/holds.yaml, and fill the litmus table's CQ-cqa 7 to 9
-      rows (empty until then: the frozen benchmark predates their slots). Wine keeps one dataset (ruled 2026-11-18: panschema
-      versions every dataset by its package, so a judgments dataset could
-      never move apart from the rest). ch04 and ch05 illustrate the third
-      failure on wine split hypothetically into reference and judgments
-      datasets (CQ-wine 4); the book does not name the private graphs
-      that drove it. From the multi-dataset slice.
-- [x] Expected values: an anchor, a slot of the target schema, and the
-      value it carries, including an enumerated value as the answer.
-      Landed as expected_values, a list of ExpectedValue (record, slot,
-      value), in ch04-ch07, checked by bare verify against wine 0.2.1
-      (data/claims/).
-- [x] An ordering claim over anchors. Landed as ordered_by, naming the
-      target slot whose expected values order the answer, ascending, with
-      a rule requiring two or more expected values; ch05-ch07. Bare verify
-      checks the values against wine 0.2.1 (data/claims/holds.yaml); no
-      check reads ordered_by itself, by ruling 2026-11-25.
-- [x] A retrieval budget and a citation-precision floor, as slots on
-      Benchmark. Landed as retrieval_budget (integer >= 1, annotated
-      bounds_count_of expected_anchors, so per-file verify fails a
-      question with more anchors than the budget) and
-      citation_precision_floor (0-1, the share of cited records among the
-      question's anchors, by ruling 2026-11-25); ch05-ch07.
-- [x] Alternative evidence sets, only if a consumer record rests on two
-      sets of records; otherwise dropped, with the reason. Dropped
-      2026-11-28: none of the 23 consumer questions (wine 6,
-      cuisineiq 17) has a correct answer that rests on either of two
-      record sets. Each ground truth reads one set, and the ones walked
-      both ways (cuisineiq cq-01, cq-12) reach the same records either
-      way. Nothing in the chapters changes.
-- [x] closed-world-negative -> closed_world_negative, the spelling
-      LinkML's standard_naming lint expects of a permissible value.
-      Breaking for every 0.1 record that uses it, so the preface, when
-      written, names it for first-edition readers.
-- [x] A benchmark mints in its author's namespace, not cqa's (ruled
-      2026-11-28): Benchmark.id takes range uri and an http(s) pattern
-      with a host and no empty segment, trailing slash, query or
-      fragment; ch05, ch06. Breaking for every 0.1 benchmark, whose bare
-      id minted under https://w3id.org/cqa/.
-- [ ] The preface tells first-edition readers that a benchmark's id is
-      now an absolute IRI in its author's namespace, and that a 0.1
-      benchmark's records minted under https://w3id.org/cqa/.
-- [x] ch01: re-derive CQ-cqa from the new demand. Ruled 2026-11-27: ch01
-      asks CQ-cqa 7 (values the graph confirms; expected values move off
-      CQ-cqa 1), 8 (order) and 9 (retrieval bound), each checked against
-      CQ-wine; CQ-cqa renumbered in order, so ch03's identity question is
-      10 and ch04's target question 11. The worked example keeps the
-      CQ-wine label, and Appendix A stays on wine (ruled 2026-11-15).
-- [ ] The preface tells first-edition readers that CQ-cqa 7 and 8 are now
-      10 and 11, and that 7 to 9 are new.
-- [x] CQ-cqa 8's demand. Wine declined the 1976 Paris tasting (outside
-      its scope) and took CQ-wine 8, the order to consider wines for
-      grilled meat, on a new rank slot (wine 0.3.0). ch01's row cites it,
-      and ch05's example and data/claims/holds.yaml order its four
-      recommendations by rank, the tie at 2 included; wine pinned at 0.3.0.
-Out of scope for v0.2.0, by ruling: quantities with tolerance and unit,
-an answer kind for closures, marking a record partial.
+## What changed from the first edition
 
-REWIND (2026-11-17): listings from cqa-yaml-v3 on are placeholders. The
-slices above change the schema and prose only; none of them freezes.
-- [ ] Forward freeze, ch04 to ch07, once the v0.2.0 model is final:
-      each `LISTING` comment becomes its include or diff directive again
-      and each `callout` comment its badge, the prose that names a diff
-      or a listing re-read against what was frozen. Before the release
-      slice.
-- [ ] After the forward freeze, decide whether scripts/check-line-width.sh
-      and its schema-line-width hook stay. Kept beside book.toml's
-      max-line-width by ruling 2026-11-26 (b87ba90), because the budget
-      checks only at freeze and this edition freezes nothing until then.
--->
+**A benchmark names a list of target datasets.** The first edition gave
+`Benchmark` two scalar slots, `target_dataset` and `target_dataset_version`,
+assuming one dataset per benchmark. In `0.2.0` those are replaced by
+`target_datasets`, a list of inlined `TargetDataset` records, each carrying
+`dataset` and `version` (`slot_uri: pav:version`). A single schema can
+publish more than one dataset, and one question's anchors can span them.
+This is a breaking change for any `0.1` benchmark.
+
+**A benchmark's `id` is an absolute IRI in its author's namespace.** In the
+first edition `Benchmark.id` took a bare kebab-case name such as
+`wine-benchmark`, which minted `https://w3id.org/cqa/wine-benchmark` under
+cqa's own namespace — putting every consumer's benchmark beside cqa's terms,
+and letting a benchmark named `question` collide with the slot `question`.
+In `0.2.0`, `Benchmark.id` takes `range: uri` and an `http`/`https` pattern
+with a host and no empty path segment, trailing slash, query, or fragment.
+Questions still mint beneath their benchmark after a slash. This is a
+breaking change for any `0.1` benchmark.
+
+**`closed-world-negative` is now `closed_world_negative`.** Underscores
+replace hyphens in the `AnswerKindEnum` permissible value so the schema
+passes LinkML's `standard_naming` lint cleanly. This is a breaking change
+for any `0.1` record that uses that answer kind.
+
+**Expected values, ordering, and retrieval bounds.** Adoption showed that
+prose ground truths alone cannot catch a changed value in the target graph
+when every anchor still resolves. `0.2.0` adds three optional constructs:
+
+- `expected_values` on `CompetencyQuestionAnswer`, holding `ExpectedValue`
+  records (`record`, `slot`, and `value`) annotated with `asserts_value` so
+  a checker confirms each claimed value against the target graph and checks
+  that its record is among `expected_anchors`.
+- `ordered_by` on `CompetencyQuestionAnswer`, naming the target slot whose
+  expected values order a correct answer ascending (with equal values tied
+  in any order), backed by a rule requiring at least two `expected_values`.
+- `retrieval_budget` (an integer of at least `1`, annotated with
+  `bounds_count_of` over `expected_anchors`) and `citation_precision_floor`
+  (a float from `0` to `1`) on `Benchmark`.
+
+**Competency questions renumbered in Chapter 1.** Chapter 1 now derives
+three new competency questions for cqa itself: `CQ-cqa 7` (values the graph
+confirms), `CQ-cqa 8` (order over answers, driven by wine's `CQ-wine 8` on
+`rank`), and `CQ-cqa 9` (retrieval bound). The first edition's `CQ-cqa 7`
+(benchmark identity) and `CQ-cqa 8` (target schema and dataset) are now
+`CQ-cqa 10` and `CQ-cqa 11`.

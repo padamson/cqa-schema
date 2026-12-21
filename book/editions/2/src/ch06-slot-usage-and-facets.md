@@ -17,7 +17,7 @@ read from, an ordered answer must state values to order, and no question
 may have more anchors than the benchmark's budget. None of them turned out
 to be a facet.
 
-<!-- LISTING cqa-yaml-v5: diff from cqa-yaml-v4, context 20, caption "Step 6: facets". Placeholder until the forward freeze. -->
+{{#diff cqa-yaml-v4 cqa-yaml-v5 context=20 caption="Step 6: facets"}}
 
 ## Every citation is an anchor
 
@@ -85,7 +85,7 @@ reasoner reads the entailment and adds the missing triple.
 ```
 
 So `expected_citations` becomes a subslot of `expected_anchors`
-<!-- callout subset -->, and the schema now states the relation instead of
+{{#callout subset}}, and the schema now states the relation instead of
 describing it:
 
 ```turtle
@@ -120,7 +120,7 @@ containing it.
 It is still a fact about what the slot means, so the slot declares it, as
 `unconnected_anchors` declares its absence claim in [Chapter
 7](ch07-instances-and-validation.md). `expected_values` carries an
-annotation <!-- callout values --> naming which of an entry's slots holds the
+annotation {{#callout values}} naming which of an entry's slots holds the
 record, which the slot, and which the value, and its `among` names the slot
 on the containing question the record must be found in. A citation counts,
 because `expected_citations` specializes `expected_anchors`. The annotation is
@@ -134,7 +134,7 @@ A question that names `ordered_by` and states fewer than two expected
 values claims an order with nothing in it, since one value is in order
 however it is given. That constraint relates two slots on one record,
 `ordered_by` and `expected_values`, which makes it a rule. A rule
-<!-- callout order --> requires two or more expected values whenever
+{{#callout order}} requires two or more expected values whenever
 `ordered_by` is present, the same shape as the one that holds a comparison
 to two anchors.
 
@@ -164,7 +164,7 @@ That constraint relates the budget on the benchmark to a count on each
 question it holds, so it spans two nodes, like the one on expected values
 above, and neither a facet nor a rule can state it. The slot declares it
 instead. `retrieval_budget` carries an annotation
-<!-- callout bound --> naming the slot whose values it bounds,
+{{#callout bound}} naming the slot whose values it bounds,
 `expected_anchors`, and a check counts the distinct values at that slot on
 every question beneath the benchmark. Citations and stated absences count
 with them, since both specialize `expected_anchors`, and a record listed
@@ -189,7 +189,7 @@ one, whatever the question, so no question can make a floor unreachable.
 ## One `id` slot, two patterns
 
 All three classes take the same `id` slot. Their identifiers do not have the
-same shape <!-- callout minted -->.
+same shape {{#callout minted}}.
 
 A question's `id` is a name that mints an IRI beneath its benchmark's:
 Chapter 5 showed two `cq-01`s resolving apart beneath the benchmarks holding
@@ -199,7 +199,7 @@ lower-case words joined by hyphens.
 
 A benchmark's `id` is the IRI its author mints. `Benchmark` narrows it to an
 `http` or `https` IRI with a host and no empty path segment, trailing slash,
-query, or fragment <!-- callout beneath -->, because each question mints
+query, or fragment {{#callout beneath}}, because each question mints
 beneath the benchmark after a slash: `https://example.org/alpha/benchmark/`
 would give its questions IRIs with a double slash in them.
 

@@ -24,7 +24,7 @@ One rule runs underneath them. A slot is required when a competency question
 cannot be answered without it, and optional otherwise; nothing is required
 for tidiness.
 
-<!-- LISTING cqa-yaml-v4: diff from cqa-yaml-v3, context 7, caption "Step 5: the slots". Placeholder until the forward freeze. -->
+{{#diff cqa-yaml-v3 cqa-yaml-v4 context=7 caption="Step 5: the slots"}}
 
 ## Identity: one slot, refined per class
 
@@ -46,7 +46,7 @@ the container's own IRI.
 
 A benchmark is one thing everywhere, so its `id` is an `identifier`. A
 question belongs to its benchmark, so its `id` is a `key`. Both classes use
-the same `id` slot <!-- callout scoped -->, refined on
+the same `id` slot {{#callout scoped}}, refined on
 `CompetencyQuestionAnswer` through `slot_usage`.
 
 That leaves whose namespace a benchmark's IRI is in. A bare id such as
@@ -54,7 +54,7 @@ That leaves whose namespace a benchmark's IRI is in. A bare id such as
 benchmark anyone writes, private ones included, would sit in cqa's namespace
 beside cqa's own terms, and one named `question` would mint the IRI of the
 slot `question`. A benchmark belongs to whoever wrote it, so on `Benchmark`
-its `id` takes `range: uri` <!-- callout owned -->: an absolute IRI in its
+its `id` takes `range: uri` {{#callout owned}}: an absolute IRI in its
 author's namespace, which leaves cqa's namespace holding only cqa's terms.
 
 The result is what CQ-cqa 10 asked for. Two benchmarks each holding a `cq-01`
@@ -81,7 +81,7 @@ correct negative from a system that retrieved nothing at all.
 That constrains what this slot can be called. A name like `evidence` would be
 wrong for the negative case, where the records are not evidence for the
 answer but the ground its absence is observed against. `expected_anchors`
-<!-- callout anchors --> names what retrieval must reach and stays silent about
+{{#callout anchors}} names what retrieval must reach and stays silent about
 why, so one slot covers both readings.
 
 The description carries the rest, because a name cannot. An author writing a
@@ -113,7 +113,7 @@ Forcing a single value would need a tie-break rule, and there is no honest
 one. "Name the strictest check" sounds decisive until you try to rank
 `attribution` against `comparison`, which measure different things.
 
-So the slot is multivalued <!-- callout kinds -->, and every kind named is a
+So the slot is multivalued {{#callout kinds}}, and every kind named is a
 check that must pass. That changes what Chapter 3 said. Later steps learn
 things earlier steps could not, so Chapter 3 stays as written and the change
 is recorded here.
@@ -137,7 +137,7 @@ moves on their own cadence, so the schema's version says nothing about which
 records exist in their graph. The two versions are independent, and so are
 the versions of two datasets published apart.
 
-Here they are as slots on `Benchmark` <!-- callout target -->, and the two
+Here they are as slots on `Benchmark` {{#callout target}}, and the two
 that describe each `TargetDataset`.
 
 ```admonish note title="Jargon: dataset"
@@ -293,7 +293,7 @@ names the record the question's anchors name. It must also be among them,
 which [Chapter 6](ch06-slot-usage-and-facets.md) takes up.
 
 `slot` is the slot's name as the target schema gives it and the target's
-instance data writes it <!-- callout named -->: `verdict`, not wine's IRI for
+instance data writes it {{#callout named}}: `verdict`, not wine's IRI for
 the property. `connecting_class`, in the absence claim, names a class by IRI
 instead, and the two conventions differ on purpose. A class is how the target
 graph types its records, and a check for a joining record compares the types
@@ -302,7 +302,7 @@ and a check of a value reads it off the record by the key the record carries.
 `target_schema_version` keeps the name unambiguous, since a name means one
 slot within one release of one schema.
 
-`value` is text <!-- callout quoted -->, read by the range of the slot it is
+`value` is text {{#callout quoted}}, read by the range of the slot it is
 claimed at rather than by YAML. So the target schema decides how a value is
 compared: `good` as a permissible value of wine's `VerdictEnum`, a number by
 value, and a bare id at a class-ranged slot as the IRI the target mints for
@@ -350,7 +350,7 @@ The order is already in the graph. Each record carries the value it is ordered
 by, such as a step's position or a recommendation's rank, and the answer lists
 the records by it. So a question names the slot that orders its answer, and
 states the values at that slot as expected values like any other.
-`ordered_by` <!-- callout ordered -->
+`ordered_by` {{#callout ordered}}
 names the slot the way `slot` does, by the name the target schema gives it. A
 correct answer gives the records the question's expected values name at that
 slot in ascending order of their values, compared as the slot's range compares
@@ -425,7 +425,7 @@ the pass says nothing about the system. Wine's worked example holds
 thirty-seven records, and retrieving all of them is cheap.
 
 CQ-cqa 9 asks for that bound. Two slots on `Benchmark`
-<!-- callout limits --> answer it.
+{{#callout limits}} answer it.
 `retrieval_budget` is the most records a correct answer may retrieve for any
 one question. `citation_precision_floor` is the least share of the records an
 answer cites that must be among its question's anchors. Retrieving the whole

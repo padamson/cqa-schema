@@ -16,6 +16,53 @@ sha256 = "8a9b8bca4d3c795046fa63134a09a6536d1850a020ffd8915befc6257b9f8ffa"
 tag = "wine-benchmark-v1"
 source = "../../../../ontology-authoring-template/data/wine-benchmark.yaml"
 frozen = "src/listings/wine-benchmark-v1.yaml"
-sha256 = "d330681b446cfa0de53f7a90c26d10e6dc3915d9af6e68f659de8246fca05b11"
-url = "https://github.com/padamson/ontology-authoring-template/blob/20cac5f/data/wine-benchmark.yaml"
+sha256 = "bb87551afe84cd5b77ba1b8627d014a869a12b629ba6596fea2095e426a1f877"
 allow-long-lines = true
+
+[[listing]]
+tag = "cqa-yaml-v3"
+source = "../../../schema/cqa.yaml"
+frozen = "src/listings/cqa-yaml-v3.yaml"
+sha256 = "82c2f51ba56ef9e88fc5bd68578ef9db635ce242eacdaace707f57458bce4b29"
+
+[[listing]]
+tag = "cqa-yaml-v4"
+source = "../../../schema/cqa.yaml"
+frozen = "src/listings/cqa-yaml-v4.yaml"
+sha256 = "bf13d15f87a100b9d3f3801efe403f70296f0750ffcff4dc15d79de6df6b8987"
+
+[[listing]]
+tag = "cqa-yaml-v5"
+source = "../../../schema/cqa.yaml"
+frozen = "src/listings/cqa-yaml-v5.yaml"
+sha256 = "ccd685d1977349ae8b5f699bb4507ce4d195ae4319eed274b5271918b3c05ab0"
+
+[[listing]]
+tag = "cqa-yaml-v6"
+source = "../../../schema/cqa.yaml"
+frozen = "src/listings/cqa-yaml-v6.yaml"
+sha256 = "2ebabd1eb5e1d242269c6234c7f0adfe75820f4c423fb77012681b622bcf5f33"
+
+[[listing]]
+tag = "cqa-yaml-v7"
+source = "../../../schema/cqa.yaml"
+frozen = "src/listings/cqa-yaml-v7.yaml"
+sha256 = "991cf1c2c443146c13c90d0fb6d8cb4628c387433b83c82eb2d53c4280f2be5f"
+
+[[listing]]
+tag = "cqa-yaml-v8"
+source = "../../../schema/cqa.yaml"
+frozen = "src/listings/cqa-yaml-v8.yaml"
+sha256 = "ba6dffca094de99bc52b3dddc9b18a018cd4db26de6257612a947f7130b9bedc"
+
+[[listing]]
+tag = "cqa-yaml-v9"
+source = "../../../schema/cqa.yaml"
+frozen = "src/listings/cqa-yaml-v9.yaml"
+sha256 = "68e359aa6790760aff9ed6390b57f616505a4e591a394b04d8aaaa2458c9b01e"
+
+[[listing]]
+tag = "cqa-yaml-v10"
+source = "../../../schema/cqa.yaml"
+frozen = "src/listings/cqa-yaml-v10.yaml"
+sha256 = "8a75d9515d25fd83d8bcb613c7ab24a2d42038ac65aaeed7dddcb906e40f7c0f"
