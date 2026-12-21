@@ -98,7 +98,7 @@ a closed-world negative cites nothing, because there is nothing to cite.
 
 [Chapter 3](ch03-important-terms.md) wrote that an evaluator "switches on
 the kind", which assumes a question has exactly one. Choosing kinds for
-CQ-wine — the seven competency questions of the wine ontology, this book's
+CQ-wine — the eight competency questions of the wine ontology, this book's
 worked example, published with the
 [ontology-authoring-template](https://github.com/padamson/ontology-authoring-template)
 — showed that assumption is wrong.
@@ -432,7 +432,7 @@ answer cites that must be among its question's anchors. Retrieving the whole
 graph fails the first, and citing all of it fails the second.
 
 The floor counts against the anchors, not against `expected_citations`. Three
-of the six questions in wine's benchmark (CQ-wine 2, 3, and 6) name no
+of the seven questions in wine's benchmark (CQ-wine 2, 3, and 6) name no
 expected citations, and an answer to CQ-wine 2 that cites the one record it
 read from would score zero against them. Counted against the anchors, an
 answer that cites exactly the records the key names scores one, since every

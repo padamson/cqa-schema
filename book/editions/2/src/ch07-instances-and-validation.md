@@ -290,7 +290,7 @@ publishes, is a separate question and still open.
 {{#diff cqa-yaml-v7 cqa-yaml-v8 context=3 caption="Anchors expand against the target"}}
 
 **Anchors are written short.** Wine's benchmark spelled out the full IRI of
-every record it named, and all twenty-eight share the namespace that
+every record it named, and every one of them shares the namespace that
 `target_schema` already declares. The three slots that hold anchors now say
 that a bare value expands against it {{#callout base}}, so `bordeaux-wine` in
 a benchmark targeting wine's schema names the same record the full IRI did,

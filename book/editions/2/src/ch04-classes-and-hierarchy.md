@@ -15,10 +15,9 @@ the more salient concepts first and then generalizes and specializes
 them appropriately.
 ```
 
-Step 3 listed eleven terms. Three of them become classes here. A fourth
-comes from finding that one term, *target schema*, names more than one thing,
-and a fifth from finding that another, *ground truth*, cannot be checked as
-written. The rest describe a competency question answer rather than standing on their
+Step 3 listed fifteen terms. Four of them become classes here, and a fifth
+comes from finding that one term, *target schema*, names more than one thing.
+The rest describe a competency question answer rather than standing on their
 own, and they become slots in Step 5.
 
 ## The five classes

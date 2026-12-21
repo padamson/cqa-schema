@@ -30,11 +30,11 @@ Nothing below is sorted into classes or slots. That is Steps 4 and 5.
 | ground truth (the correct answer, in prose) | CQ-cqa 1 |
 | record | CQ-cqa 2, 4 |
 | retrieve | CQ-cqa 2 |
-| expected anchor (a record a correct answer must retrieve) | CQ-cqa 2 |
+| expected anchor (a record a correct answer must retrieve) | CQ-cqa 2, 3 |
 | cite | CQ-cqa 4 |
 | expected citation (a record a correct answer must rest on) | CQ-cqa 4 |
 | answer kind | CQ-cqa 5 |
-| lookup, closed-world negative, comparison, synthesis, attribution | CQ-cqa 5 |
+| lookup, closed-world negative, comparison, synthesis, attribution | CQ-cqa 3, 5 |
 | graph | CQ-cqa 2, 6 |
 | target schema | CQ-cqa 6 |
 | expected value (a value a record carries, which a correct answer states) | CQ-cqa 7 |
