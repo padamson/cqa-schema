@@ -1,6 +1,6 @@
 # Preface to the Second Edition
 
-The second edition covers `cqa` from `v0.2.0`, which is not yet released.
+The second edition covers `cqa` from `v0.2.0`.
 The first edition covers `v0.1.0` and `v0.1.1`.
 
 This edition starts a new log because `v0.2.0` reverses three decisions that

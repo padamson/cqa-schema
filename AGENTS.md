@@ -1,4 +1,4 @@
-# cqa
+sssss
 
 A [LinkML](https://linkml.io) ontology grounded in BFO 2020 (ISO/IEC
 21838-2:2020) and the Common Core Ontologies (CCO), authored following
@@ -295,7 +295,7 @@ on it), covering the releases from its `from` up to the
 next edition's `from`; the newest edition also covers `main`. Every
 edition is published at `book/<id>/`, and the current one (the edition
 holding the newest release) is copied to the site root. Edition 1 starts
-at `v0.1.0`. Edition 2 starts at `v0.2.0`, unreleased, and is the
+at `v0.1.0`. Edition 2 starts at `v0.2.0` and is the
 authoring edition; its chapters began as copies of edition 1's and are
 revised in place.
 
