@@ -1,4 +1,4 @@
-sssss
+# cqa
 
 A [LinkML](https://linkml.io) ontology grounded in BFO 2020 (ISO/IEC
 21838-2:2020) and the Common Core Ontologies (CCO), authored following
